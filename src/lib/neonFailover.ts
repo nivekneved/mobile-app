@@ -42,6 +42,7 @@ export class MobileNeonQueryBuilder {
   private offsetCount?: number;
   private isSingle = false;
   private isMaybeSingle = false;
+  private onConflictCol?: string;
   private operation: 'select' | 'insert' | 'update' | 'upsert' | 'delete' = 'select';
   private mutateData: any = undefined;
 
@@ -66,9 +67,12 @@ export class MobileNeonQueryBuilder {
     return this;
   }
 
-  upsert(data: any) {
+  upsert(data: any, options?: { onConflict?: string }) {
     this.operation = 'upsert';
     this.mutateData = data;
+    if (options?.onConflict) {
+      this.onConflictCol = options.onConflict;
+    }
     return this;
   }
 
@@ -196,6 +200,7 @@ export class MobileNeonQueryBuilder {
           offsetCount: this.offsetCount,
           isSingle: this.isSingle,
           isMaybeSingle: this.isMaybeSingle,
+          onConflict: this.onConflictCol,
         }),
       });
 
